@@ -13,7 +13,6 @@
   <!-- Theme Stylesheets -->
   <link rel="stylesheet" href="../foundry-theme/style.css">
   <link rel="stylesheet" href="../foundry-theme/assets/css/main.css">
-  <link rel="stylesheet" href="../foundry-theme/assets/css/admin.css">
   <link rel="stylesheet" href="preview.css">
 </head>
 <body class="has-preview-toolbar">
@@ -25,16 +24,11 @@
       <span style="color: #94a3b8; font-size: 12px;">WordPress Single-Page Foundation</span>
     </div>
 
-    <div class="preview-toolbar-center">
-      <button type="button" class="preview-tab-btn is-active" data-tab="frontend">🌐 Frontend Website</button>
-      <button type="button" class="preview-tab-btn" data-tab="admin">📊 WP Admin Lead Pipeline</button>
-    </div>
-
     <div class="preview-toolbar-right">
       <div class="viewport-btns">
-        <button type="button" class="viewport-btn is-active" data-view="desktop" title="Desktop View">🖥️ 100%</button>
-        <button type="button" class="viewport-btn" data-view="tablet" title="Tablet View (768px)">📱 768px</button>
-        <button type="button" class="viewport-btn" data-view="mobile" title="Mobile View (375px)">📱 375px</button>
+        <button type="button" class="viewport-btn is-active" data-view="desktop" title="Desktop View">🖥️ Desktop</button>
+        <button type="button" class="viewport-btn" data-view="tablet" title="Tablet View (768px)">📱 Tablet (768px)</button>
+        <button type="button" class="viewport-btn" data-view="mobile" title="Mobile View (375px)">📱 Mobile (375px)</button>
       </div>
     </div>
   </aside>
@@ -42,9 +36,6 @@
   <!-- Responsive Simulation Wrapper -->
   <div class="preview-viewport-wrapper">
     
-    <!-- ====================================================================
-         FRONTEND WEBSITE VIEW
-         ==================================================================== -->
     <div id="frontend-view">
       
       <!-- Skip to main content -->
@@ -753,80 +744,9 @@
           </div>
         </section>
 
-        <!-- 7. OPTIONAL COLLAPSIBLE LIVE LEAD PIPELINE DEMO (Placed above the footer) -->
-        <section id="demo-pipeline-section" class="section demo-pipeline-section" aria-label="Lead Engine Live Demo">
-          <div class="container">
-            <div class="pipeline-demo-card">
-              <div class="pipeline-demo-header">
-                <div class="demo-title-group">
-                  <div class="demo-badge">
-                    <span class="live-pulse"></span>
-                    <span>Backend Architecture Demo</span>
-                  </div>
-                  <h3 class="demo-heading">Integrated Lead Management Engine (WP Admin Simulator)</h3>
-                  <p class="demo-sub">
-                    In production, this interface lives inside <code>/wp-admin &rarr; Leads</code> for site administrators. When visitors submit either form above, inquiries persist here in real-time.
-                  </p>
-                </div>
-                <div class="demo-actions">
-                  <button type="button" id="toggle-inline-pipeline-btn" class="btn btn-ghost btn-sm">
-                    <span id="toggle-pipeline-text">Hide Live Pipeline View</span>
-                  </button>
-                  <button type="button" id="sim-export-csv-btn" class="btn btn-primary btn-sm">
-                    ⬇️ Export CSV
-                  </button>
-                </div>
-              </div>
-
-              <div id="inline-pipeline-content">
-                <!-- Metrics Row -->
-                <div class="foundry-metrics-row">
-                  <div class="foundry-metric-card">
-                    <span class="metric-num" id="metric-total">2</span>
-                    <span class="metric-title">Total Inquiries</span>
-                  </div>
-                  <div class="foundry-metric-card metric-card-alert">
-                    <span class="metric-num" id="metric-new">1</span>
-                    <span class="metric-title">Action Needed (New)</span>
-                  </div>
-                  <div class="foundry-metric-card">
-                    <span class="metric-num" id="metric-callback">1</span>
-                    <span class="metric-title">Callbacks Requested</span>
-                  </div>
-                  <div class="foundry-metric-card">
-                    <span class="metric-num" id="metric-contact">1</span>
-                    <span class="metric-title">Contact Form Inquiries</span>
-                  </div>
-                </div>
-
-                <!-- Leads Table -->
-                <div class="pipeline-table-container">
-                  <table class="wp-list-table widefat fixed striped foundry-leads-table" style="width: 100%; border-collapse: collapse;">
-                    <thead>
-                      <tr>
-                        <th style="width: 60px;">ID</th>
-                        <th style="width: 100px;">Type</th>
-                        <th>Prospect Name</th>
-                        <th>Contact Info</th>
-                        <th>Inquiry Details / Time</th>
-                        <th style="width: 140px;">Pipeline Stage</th>
-                        <th style="width: 120px;">Date</th>
-                        <th style="width: 70px; text-align: center;">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody id="admin-leads-tbody">
-                      <!-- Dynamically populated by preview.js from localStorage -->
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
       </main>
 
-      <!-- Footer (Always the solid anchor at the bottom of the page) -->
+      <!-- Footer (The natural and final anchor of the landing page) -->
       <footer id="site-footer" class="site-footer" role="contentinfo">
         <div class="footer-top">
           <div class="container footer-grid">
@@ -1025,60 +945,6 @@
       </button>
 
     </div><!-- /#frontend-view -->
-
-    <!-- ====================================================================
-         STANDALONE WORDPRESS ADMIN LEAD DASHBOARD TAB VIEW
-         ==================================================================== -->
-    <div id="admin-simulation-view">
-      <div class="container">
-        <div class="foundry-admin-wrap">
-          <div class="foundry-admin-header">
-            <div class="header-titles">
-              <h1 class="wp-heading-inline">Foundry Lead Pipeline (Full Admin Mode)</h1>
-              <span class="pipeline-tagline">High-Performance Customer Acquisition Engine &mdash; Triage incoming inquiries in real-time</span>
-            </div>
-            <div class="header-actions">
-              <button type="button" id="sim-export-csv-btn-tab" class="btn btn-primary btn-sm">
-                ⬇️ Export to CSV
-              </button>
-            </div>
-          </div>
-
-          <!-- Standalone Admin Table Container -->
-          <div style="background: #ffffff; border-radius: 8px; border: 1px solid #e2e8f0; overflow: hidden; padding: 16px;">
-            <table class="wp-list-table widefat fixed striped foundry-leads-table" style="width: 100%; border-collapse: collapse;">
-              <thead>
-                <tr>
-                  <th style="width: 60px;">ID</th>
-                  <th style="width: 110px;">Type</th>
-                  <th>Prospect Name</th>
-                  <th>Contact Info</th>
-                  <th>Inquiry Details / Time</th>
-                  <th style="width: 150px;">Pipeline Stage</th>
-                  <th style="width: 130px;">Date</th>
-                  <th style="width: 80px; text-align: center;">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="admin-leads-tbody-tab">
-                <!-- Dynamically populated -->
-              </tbody>
-            </table>
-          </div>
-
-        </div>
-      </div>
-    </div><!-- /#admin-simulation-view -->
-
-    <!-- Admin Detail Modal Shared -->
-    <div id="foundry-admin-lead-modal" class="foundry-admin-modal" style="display: none;">
-      <div class="modal-card">
-        <div class="modal-card-head">
-          <h3 id="modal-lead-title">Lead Details</h3>
-          <button type="button" class="close-admin-modal">&times;</button>
-        </div>
-        <div class="modal-card-body" id="modal-lead-content"></div>
-      </div>
-    </div>
 
   </div><!-- /.preview-viewport-wrapper -->
 
