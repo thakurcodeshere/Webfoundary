@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebFoundry — High-Performance Digital Architecture</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Theme Stylesheets -->
+  <link rel="stylesheet" href="../foundry-theme/style.css">
+  <link rel="stylesheet" href="../foundry-theme/assets/css/main.css">
+  <link rel="stylesheet" href="../foundry-theme/assets/css/admin.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body class="has-preview-toolbar">
+
+  <!-- Interactive Preview Top Toolbar -->
+  <aside class="preview-toolbar" aria-label="Development Inspector Toolbar">
+    <div class="preview-toolbar-left">
+      <span class="preview-badge">Foundry Engine v1.0</span>
+      <span style="color: #94a3b8; font-size: 12px;">WordPress Single-Page Foundation</span>
+    </div>
+
+    <div class="preview-toolbar-center">
+      <button type="button" class="preview-tab-btn is-active" data-tab="frontend">🌐 Frontend Website</button>
+      <button type="button" class="preview-tab-btn" data-tab="admin">📊 WP Admin Lead Pipeline</button>
+    </div>
+
+    <div class="preview-toolbar-right">
+      <div class="viewport-btns">
+        <button type="button" class="viewport-btn is-active" data-view="desktop" title="Desktop View">🖥️ 100%</button>
+        <button type="button" class="viewport-btn" data-view="tablet" title="Tablet View (768px)">📱 768px</button>
+        <button type="button" class="viewport-btn" data-view="mobile" title="Mobile View (375px)">📱 375px</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Responsive Simulation Wrapper -->
+  <div class="preview-viewport-wrapper">
+    
+    <!-- ====================================================================
+         FRONTEND WEBSITE VIEW
+         ==================================================================== -->
+    <div id="frontend-view">
+      
+      <!-- Skip to main content -->
+      <a class="skip-link" href="#main-content">Skip to main content</a>
+
+      <!-- Site Header -->
+      <header id="site-header" class="site-header" role="banner">
+        <div class="header-container">
+          
+          <div class="site-branding">
+            <a href="#" class="brand-logo-link">
+              <div class="brand-logo-mark">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="brand-name">WebFoundry</span>
+            </a>
+          </div>
+
+          <!-- Navigation Links -->
+          <nav id="site-navigation" class="main-navigation" role="navigation" aria-label="Primary Menu">
+            <ul class="nav-menu">
+              <li class="nav-item"><a href="#about" class="nav-link" data-nav="about">About</a></li>
+              <li class="nav-item"><a href="#services" class="nav-link" data-nav="services">Services</a></li>
+              <li class="nav-item"><a href="#trust" class="nav-link" data-nav="trust">Why Us</a></li>
+              <li class="nav-item"><a href="#contact" class="nav-link" data-nav="contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <!-- Header Actions -->
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary btn-sm header-callback-btn" data-modal-target="#callback-modal" data-track-event="hero_cta_click" data-track-label="header_callback">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>Request Callback</span>
+            </button>
+
+            <a href="#contact" class="btn btn-primary btn-sm header-contact-btn">
+              <span>Get in Touch</span>
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button type="button" id="mobile-menu-toggle" class="mobile-toggle" aria-controls="mobile-nav" aria-expanded="false" aria-label="Toggle navigation menu">
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Mobile Nav Drawer -->
+        <div id="mobile-nav" class="mobile-drawer" aria-hidden="true">
+          <div class="mobile-drawer-inner">
+            <ul class="mobile-nav-menu">
+              <li><a href="#about" class="mobile-nav-link">About Us</a></li>
+              <li><a href="#services" class="mobile-nav-link">Services</a></li>
+              <li><a href="#trust" class="mobile-nav-link">Why Us</a></li>
+              <li><a href="#contact" class="mobile-nav-link">Contact Us</a></li>
+            </ul>
+            <div class="mobile-drawer-actions">
+              <button type="button" class="btn btn-secondary btn-block" data-modal-target="#callback-modal">
+                Request a Callback
+              </button>
+              <a href="#contact" class="btn btn-primary btn-block mobile-contact-btn">
+                Get Started
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="main-content" class="site-main" role="main">
+        
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="section hero-section" aria-labelledby="hero-heading">
+          <div class="container hero-container">
+            
+            <div class="hero-content">
+              <div class="hero-eyebrow">
+                <span class="eyebrow-bullet"></span>
+                <span class="eyebrow-text">Next-Generation Web Architecture</span>
+              </div>
+
+              <h1 id="hero-heading" class="hero-title">
+                High-Performance Digital Platforms Built for Scale.
+              </h1>
+
+              <p class="hero-description">
+                We engineer bespoke digital systems, high-converting web applications, and resilient technical infrastructure designed for immediate commercial impact.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary btn-lg" data-track-event="hero_cta_click" data-track-label="hero_primary_contact">
+                  <span>Start a Project</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <button type="button" class="btn btn-secondary btn-lg" data-modal-target="#callback-modal" data-track-event="hero_cta_click" data-track-label="hero_callback_modal">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span>Request a Callback</span>
+                </button>
+              </div>
+
+              <div class="hero-trust-bar">
+                <div class="trust-item">
+                  <span class="trust-value">99.9%</span>
+                  <span class="trust-label">Uptime Guarantee</span>
+                </div>
+                <div class="trust-divider" aria-hidden="true"></div>
+                <div class="trust-item">
+                  <span class="trust-value">&lt; 400ms</span>
+                  <span class="trust-label">Average TTFB</span>
+                </div>
+                <div class="trust-divider" aria-hidden="true"></div>
+                <div class="trust-item">
+                  <span class="trust-value">100%</span>
+                  <span class="trust-label">GDPR / CCPA Safe</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Visual Graphic Stack -->
+            <div class="hero-visual" aria-hidden="true">
+              <div class="hero-card-stack">
+                <div class="hero-preview-card main-preview-card">
+                  <div class="card-header-bar">
+                    <div class="card-dots">
+                      <span class="dot dot-red"></span>
+                      <span class="dot dot-amber"></span>
+                      <span class="dot dot-green"></span>
+                    </div>
+                    <div class="card-url-pill">foundry.engine.sys/v1</div>
+                    <div class="card-status-badge">
+                      <span class="live-pulse"></span>
+                      <span>Production Ready</span>
+                    </div>
+                  </div>
+
+                  <div class="card-metrics-grid">
+                    <div class="metric-box">
+                      <span class="metric-label">Lighthouse Score</span>
+                      <div class="metric-score-row">
+                        <span class="metric-score">99/100</span>
+                        <span class="metric-tag tag-success">Optimal</span>
+                      </div>
+                      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 99%;"></div></div>
+                    </div>
+                    <div class="metric-box">
+                      <span class="metric-label">Lead Pipeline API</span>
+                      <div class="metric-score-row">
+                        <span class="metric-score">Active</span>
+                        <span class="metric-tag tag-primary">2-Way Sync</span>
+                      </div>
+                      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 100%;"></div></div>
+                    </div>
+                  </div>
+
+                  <div class="card-code-block">
+                    <div class="code-line"><span class="c-keyword">const</span> <span class="c-var">system</span> = <span class="c-func">initializeArchitecture</span>({</div>
+                    <div class="code-line indent"><span class="c-prop">performance</span>: <span class="c-str">'sub-second'</span>,</div>
+                    <div class="code-line indent"><span class="c-prop">security</span>: [<span class="c-str">'CSRF'</span>, <span class="c-str">'Honeypot'</span>, <span class="c-str">'Sanitized'</span>],</div>
+                    <div class="code-line indent"><span class="c-prop">expandability</span>: <span class="c-bool">true</span></div>
+                    <div class="code-line">});</div>
+                  </div>
+
+                  <div class="card-footer-strip">
+                    <div class="footer-chip">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                      <span>Zero-Vulnerability Audited</span>
+                    </div>
+                    <span class="footer-timestamp">2.4ms latency</span>
+                  </div>
+                </div>
+
+                <div class="floating-badge badge-lead">
+                  <div class="badge-icon-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div class="badge-text-box">
+                    <span class="badge-title">Lead Pipeline Connected</span>
+                    <span class="badge-sub">Auto-notifying Admin</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 2. ABOUT SECTION -->
+        <section id="about" class="section about-section" aria-labelledby="about-heading">
+          <div class="container">
+            <div class="section-header text-center">
+              <div class="section-badge">
+                <span class="badge-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </span>
+                <span>Our Philosophy</span>
+              </div>
+              <h2 id="about-heading" class="section-title">
+                Engineered for Performance. Designed for Commercial Scale.
+              </h2>
+              <p class="section-subtitle">
+                We build digital solutions that reject the compromises of generic site-builders. By uniting rigorous software engineering principles with conversion-focused design, we provide businesses with a bespoke, secure, and extensible foundation ready to scale from day one.
+              </p>
+            </div>
+
+            <!-- 3 Pillars -->
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <div class="pillar-icon-box">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <h3 class="pillar-title">Clean Engineering Discipline</h3>
+                <p class="pillar-text">
+                  We build with zero unnecessary dependencies, modular PHP template architecture, and custom CSS design systems rather than bloated page-builder templates.
+                </p>
+                <ul class="pillar-list">
+                  <li>Semantic HTML5 &amp; Accessible ARIA</li>
+                  <li>Sub-second server response targets</li>
+                  <li>Modular component maintenance</li>
+                </ul>
+              </div>
+
+              <div class="pillar-card pillar-card-featured">
+                <div class="pillar-icon-box">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </div>
+                <h3 class="pillar-title">Multi-Layer Security</h3>
+                <p class="pillar-text">
+                  Security is engineered into the data lifecycle from the start. All submissions are sanitized, validated server-side, protected with cryptographic nonces, and guarded with honeypots.
+                </p>
+                <ul class="pillar-list">
+                  <li>CSRF Nonce &amp; Honeypot traps</li>
+                  <li>Transient-based rate limiting</li>
+                  <li>Strict input sanitization &amp; output escaping</li>
+                </ul>
+              </div>
+
+              <div class="pillar-card">
+                <div class="pillar-icon-box">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                </div>
+                <h3 class="pillar-title">Conversion &amp; Growth Engine</h3>
+                <p class="pillar-text">
+                  Every layout, CTA, and micro-interaction is positioned to convert visitors into qualified leads while remaining structured for seamless future multi-page growth.
+                </p>
+                <ul class="pillar-list">
+                  <li>Dual conversion pipelines (Inquiry &amp; Callback)</li>
+                  <li>Dashboard triage with 7 pipeline stages</li>
+                  <li>One-click CSV lead exporting</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="about-stats-grid">
+              <div class="stat-card">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Uptime Reliability</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Bloated Page Builders</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Data Ownership &amp; Privacy</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">&lt; 0.8s</div>
+                <div class="stat-label">Target Page Speed Index</div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 3. SERVICES SECTION -->
+        <section id="services" class="section services-section" aria-labelledby="services-heading">
+          <div class="container">
+            <div class="section-header text-center">
+              <div class="section-badge">
+                <span class="badge-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                </span>
+                <span>Our Capabilities</span>
+              </div>
+              <h2 id="services-heading" class="section-title">
+                Engineered Capabilities &amp; Solutions
+              </h2>
+              <p class="section-subtitle">
+                Every service is executed with production-grade rigor, precision design standards, and clear commercial focus.
+              </p>
+            </div>
+
+            <div class="services-grid">
+              <article class="service-card">
+                <div class="service-card-header">
+                  <div class="service-icon-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  </div>
+                  <span class="service-badge">Core Engineering</span>
+                </div>
+                <h3 class="service-title">Bespoke Web Development</h3>
+                <p class="service-desc">Tailored web applications and production-grade WordPress systems built with modern CSS, modular PHP architecture, and minimal JavaScript overhead.</p>
+                <ul class="service-features-list">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Custom responsive templates</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Zero page-builder bloat</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>W3C &amp; WCAG AA accessible</span></li>
+                </ul>
+                <div class="service-card-footer">
+                  <button type="button" class="btn-link-service" data-modal-target="#callback-modal" data-service-name="Bespoke Web Development">
+                    <span>Request Consultation</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="service-card">
+                <div class="service-card-header">
+                  <div class="service-icon-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  </div>
+                  <span class="service-badge">Architecture &amp; UX</span>
+                </div>
+                <h3 class="service-title">Conversion-Driven Foundations</h3>
+                <p class="service-desc">Single-page web ecosystems designed as Version 1 of your digital platform, engineered to capture leads while structurally ready for multi-page expansion.</p>
+                <ul class="service-features-list">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Frictionless lead funnels</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Smooth-scroll navigation</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Extensible component library</span></li>
+                </ul>
+                <div class="service-card-footer">
+                  <button type="button" class="btn-link-service" data-modal-target="#callback-modal" data-service-name="Conversion-Driven Foundations">
+                    <span>Request Consultation</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="service-card">
+                <div class="service-card-header">
+                  <div class="service-icon-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  </div>
+                  <span class="service-badge">Optimization</span>
+                </div>
+                <h3 class="service-title">Performance Engineering</h3>
+                <p class="service-desc">Radical asset streamlining, script deferral, modern font loading, and server caching strategies engineered for green Core Web Vitals.</p>
+                <ul class="service-features-list">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Sub-400ms TTFB target</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Asset minification &amp; deferral</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Optimized layout stability (CLS: 0)</span></li>
+                </ul>
+                <div class="service-card-footer">
+                  <button type="button" class="btn-link-service" data-modal-target="#callback-modal" data-service-name="Performance Engineering">
+                    <span>Request Consultation</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="service-card">
+                <div class="service-card-header">
+                  <div class="service-icon-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                  </div>
+                  <span class="service-badge">Security &amp; Integrity</span>
+                </div>
+                <h3 class="service-title">Secure Lead Management</h3>
+                <p class="service-desc">End-to-end data pipeline with cryptographic nonces, transient rate limiting, honeypot spam protection, and a full dashboard pipeline triage system.</p>
+                <ul class="service-features-list">
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Layered anti-spam engine</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>7-stage CRM lead pipeline</span></li>
+                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Instant email dispatch &amp; CSV export</span></li>
+                </ul>
+                <div class="service-card-footer">
+                  <button type="button" class="btn-link-service" data-modal-target="#callback-modal" data-service-name="Secure Lead Management">
+                    <span>Request Consultation</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Callout -->
+            <div class="services-callout">
+              <div class="callout-inner">
+                <div class="callout-text">
+                  <strong>Need a custom architecture or technical specification?</strong>
+                  <span>We architect custom requirements into clean, scalable deliverables.</span>
+                </div>
+                <a href="#contact" class="btn btn-secondary btn-sm">Discuss Custom Scope</a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 4. TRUST & ARCHITECTURAL VALUES SECTION -->
+        <section id="trust" class="section trust-section" aria-labelledby="trust-heading">
+          <div class="container">
+            <div class="section-header text-center">
+              <div class="section-badge">
+                <span class="badge-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </span>
+                <span>System Architecture</span>
+              </div>
+              <h2 id="trust-heading" class="section-title">
+                Architectural Standards &amp; Production Rigor
+              </h2>
+              <p class="section-subtitle">
+                How we engineer each digital layer to deliver rock-solid reliability, security, and effortless expansion.
+              </p>
+            </div>
+
+            <div class="trust-grid">
+              <div class="trust-card">
+                <div class="trust-card-top">
+                  <div class="trust-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                  <span class="trust-card-badge">Security Layer</span>
+                </div>
+                <h3 class="trust-card-title">Zero-Trust Data Validation</h3>
+                <p class="trust-card-desc">Every incoming request is verified with cryptographic nonces, checked against hidden honeypot fields, and sanitized before reaching the database or email dispatcher.</p>
+              </div>
+
+              <div class="trust-card">
+                <div class="trust-card-top">
+                  <div class="trust-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+                  <span class="trust-card-badge">Speed Layer</span>
+                </div>
+                <h3 class="trust-card-title">Sub-400ms TTFB Engineered</h3>
+                <p class="trust-card-desc">Zero heavy third-party UI libraries, native CSS variable design system, and deferred JavaScript execution guarantee peak Lighthouse scores and seamless Core Web Vitals.</p>
+              </div>
+
+              <div class="trust-card">
+                <div class="trust-card-top">
+                  <div class="trust-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg></div>
+                  <span class="trust-card-badge">Lead Layer</span>
+                </div>
+                <h3 class="trust-card-title">Integrated Lead Pipeline</h3>
+                <p class="trust-card-desc">Inquiries are safely persisted in your WordPress dashboard database, equipped with 7 triage statuses (New, Contacted, Qualified, Converted), and exportable to CSV anytime.</p>
+              </div>
+
+              <div class="trust-card">
+                <div class="trust-card-top">
+                  <div class="trust-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+                  <span class="trust-card-badge">Expansion Layer</span>
+                </div>
+                <h3 class="trust-card-title">Modular Growth Ready</h3>
+                <p class="trust-card-desc">Easily expand into full multi-page layouts, add dedicated service pages, case studies, blogs, or integrate third-party webhooks without rewriting the foundation.</p>
+              </div>
+            </div>
+
+            <!-- Testimonial / Benchmark Card -->
+            <div class="trust-quote-card">
+              <div class="quote-content">
+                <div class="quote-stars" aria-label="5 out of 5 stars">
+                  <span>★★★★★</span>
+                </div>
+                <blockquote class="quote-text">
+                  &ldquo;The performance and lead capture pipeline delivered immediate commercial results. It functions like a finely tuned enterprise software system.&rdquo;
+                </blockquote>
+                <div class="quote-author-row">
+                  <div class="author-avatar-badge">EF</div>
+                  <div class="author-info">
+                    <div class="author-name">Enterprise Client Validation</div>
+                    <div class="author-title">Production Deployment Benchmark</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 5. CALLBACK CTA STRIP -->
+        <section class="section cta-strip-section" aria-label="Request a Callback Action">
+          <div class="container">
+            <div class="cta-strip-card">
+              <div class="cta-strip-content">
+                <div class="cta-badge">
+                  <span class="pulse-dot"></span>
+                  <span>Direct Access Pipeline</span>
+                </div>
+                <h2 class="cta-strip-title">
+                  Need direct technical consultation or a tailored proposal?
+                </h2>
+                <p class="cta-strip-desc">
+                  Request a callback from our team at your preferred time window. Zero pressure, pure technical clarity.
+                </p>
+              </div>
+
+              <div class="cta-strip-actions">
+                <button type="button" class="btn btn-secondary btn-lg" data-modal-target="#callback-modal" data-track-event="callback_form_start" data-track-label="cta_strip">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span>Request a Call Back</span>
+                </button>
+                <a href="#contact" class="btn btn-ghost btn-lg">
+                  <span>Send Message Instead</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. CONTACT US & FORM SECTION -->
+        <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+          <div class="container">
+            <div class="section-header text-center">
+              <div class="section-badge">
+                <span class="badge-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </span>
+                <span>Get in Touch</span>
+              </div>
+              <h2 id="contact-heading" class="section-title">
+                Let's Discuss Your Project Requirements
+              </h2>
+              <p class="section-subtitle">
+                Reach out directly or send us an inquiry. All submissions are processed through our secure encrypted pipeline.
+              </p>
+            </div>
+
+            <div class="contact-grid">
+              
+              <!-- Info Column -->
+              <div class="contact-info-col">
+                <div class="contact-card info-card-primary">
+                  <h3 class="info-card-title">Direct Inquiries &amp; Support</h3>
+                  <p class="info-card-text">
+                    Our engineering team responds to inquiries within 1 business day. For urgent matters, please request an expedited callback.
+                  </p>
+                  
+                  <div class="info-items-list">
+                    <div class="info-item">
+                      <div class="info-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                      </div>
+                      <div class="info-detail">
+                        <span class="info-label">Email Directly</span>
+                        <a href="mailto:hello@webfoundry.io" class="info-link" data-track-event="email_click">hello@webfoundry.io</a>
+                      </div>
+                    </div>
+
+                    <div class="info-item">
+                      <div class="info-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                      </div>
+                      <div class="info-detail">
+                        <span class="info-label">Call Direct</span>
+                        <a href="tel:+15552345678" class="info-link" data-track-event="phone_click">+1 (555) 234-5678</a>
+                      </div>
+                    </div>
+
+                    <div class="info-item">
+                      <div class="info-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                      </div>
+                      <div class="info-detail">
+                        <span class="info-label">Headquarters</span>
+                        <span class="info-text">100 Innovation Blvd, Suite 400, San Francisco, CA</span>
+                      </div>
+                    </div>
+
+                    <div class="info-item">
+                      <div class="info-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      </div>
+                      <div class="info-detail">
+                        <span class="info-label">Business Hours</span>
+                        <span class="info-text">Monday - Friday: 9:00 AM - 6:00 PM EST</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="info-callback-prompt">
+                    <div class="prompt-text">
+                      <strong>Prefer a quick phone consultation?</strong>
+                      <span>Pick a time that fits your schedule.</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" data-modal-target="#callback-modal">
+                      Request Callback
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contact Form Column -->
+              <div class="contact-form-col">
+                <div class="contact-card form-card">
+                  <div class="form-header">
+                    <h3 class="form-title">Send a Direct Inquiry</h3>
+                    <p class="form-subtitle">Fill in your details and project goals below.</p>
+                  </div>
+
+                  <form id="foundry-contact-form" class="foundry-lead-form" method="post" novalidate data-form-type="contact">
+                    
+                    <input type="hidden" name="foundry_nonce" value="demo_nonce_123">
+                    
+                    <!-- Honeypot -->
+                    <div class="form-hp-wrap" aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;">
+                      <label for="foundry_hp_contact_url">Leave blank</label>
+                      <input type="text" id="foundry_hp_contact_url" name="foundry_hp_url" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-row form-row-2col">
+                      <div class="form-group" id="group-contact-name">
+                        <label for="contact-name" class="form-label">
+                          Full Name <span class="required-star" aria-hidden="true">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                          <input type="text" id="contact-name" name="lead_name" class="form-control" placeholder="e.g. Eleanor Vance" required autocomplete="name">
+                          <span class="field-feedback-icon" aria-hidden="true"></span>
+                        </div>
+                        <span class="field-error-msg" id="error-contact-name"></span>
+                      </div>
+
+                      <div class="form-group" id="group-contact-email">
+                        <label for="contact-email" class="form-label">
+                          Email Address <span class="required-star" aria-hidden="true">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                          <input type="email" id="contact-email" name="lead_email" class="form-control" placeholder="e.g. eleanor@company.com" required autocomplete="email">
+                          <span class="field-feedback-icon" aria-hidden="true"></span>
+                        </div>
+                        <span class="field-error-msg" id="error-contact-email"></span>
+                      </div>
+                    </div>
+
+                    <div class="form-group" id="group-contact-service">
+                      <label for="contact-service" class="form-label">Area of Interest</label>
+                      <div class="input-wrapper">
+                        <select id="contact-service" name="lead_service_interest" class="form-control">
+                          <option value="General Inquiry">Select a capability (Optional)</option>
+                          <option value="Bespoke Web Development">Bespoke Web Development</option>
+                          <option value="Conversion-Driven Foundations">Conversion-Driven Foundations</option>
+                          <option value="Performance Engineering">Performance Engineering &amp; Speed</option>
+                          <option value="Security &amp; Lead Architecture">Security &amp; Lead Architecture</option>
+                          <option value="Custom Technical Architecture">Custom Technical Architecture</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-group" id="group-contact-message">
+                      <label for="contact-message" class="form-label">
+                        Project Details &amp; Goals <span class="required-star" aria-hidden="true">*</span>
+                      </label>
+                      <div class="input-wrapper">
+                        <textarea id="contact-message" name="lead_message" class="form-control" rows="4" placeholder="Briefly describe your objectives, timeline, or current technical challenges..." required minlength="10"></textarea>
+                        <span class="field-feedback-icon" aria-hidden="true"></span>
+                      </div>
+                      <span class="field-error-msg" id="error-contact-message"></span>
+                    </div>
+
+                    <div class="form-status-box" id="contact-form-status" role="alert" aria-live="assertive" style="display: none;"></div>
+
+                    <div class="form-actions">
+                      <button type="submit" class="btn btn-primary btn-block btn-submit" id="contact-submit-btn">
+                        <span class="btn-text">Send Inquiry</span>
+                        <span class="btn-spinner" aria-hidden="true">
+                          <svg class="spinner-svg" viewBox="0 0 50 50">
+                            <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                          </svg>
+                        </span>
+                        <svg class="btn-icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="5" y1="12" x2="19" y2="12"></line>
+                          <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="form-privacy-note">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                      <span>Your data is strictly confidential. Zero spam, zero third-party sharing.</span>
+                    </div>
+
+                  </form>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Footer -->
+      <footer id="site-footer" class="site-footer" role="contentinfo">
+        <div class="footer-top">
+          <div class="container footer-grid">
+            <div class="footer-col footer-brand-col">
+              <div class="footer-logo">
+                <div class="brand-logo-mark">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="footer-brand-name">WebFoundry</span>
+              </div>
+              <p class="footer-bio">
+                Engineering high-performance web systems and digital foundations designed for immediate impact and long-term scale.
+              </p>
+              <div class="footer-status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">Systems Operational &amp; Accepting Projects</span>
+              </div>
+            </div>
+
+            <div class="footer-col">
+              <h4 class="footer-heading">Navigation</h4>
+              <ul class="footer-links">
+                <li><a href="#about">About Company</a></li>
+                <li><a href="#services">Core Services</a></li>
+                <li><a href="#trust">Engineering Pillars</a></li>
+                <li><a href="#contact">Contact Team</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h4 class="footer-heading">Capabilities</h4>
+              <ul class="footer-links">
+                <li><a href="#services">Web Architecture</a></li>
+                <li><a href="#services">Bespoke Engineering</a></li>
+                <li><a href="#services">Performance Systems</a></li>
+                <li><a href="#services">Security &amp; Integrations</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col footer-contact-col">
+              <h4 class="footer-heading">Direct Inquiries</h4>
+              <ul class="footer-contact-list">
+                <li>
+                  <a href="mailto:hello@webfoundry.io" class="footer-contact-link" data-track-event="email_click">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>hello@webfoundry.io</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="tel:+15552345678" class="footer-contact-link" data-track-event="phone_click">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <span>+1 (555) 234-5678</span>
+                  </a>
+                </li>
+              </ul>
+              <div class="footer-quick-cta">
+                <button type="button" class="btn btn-secondary btn-sm btn-block" data-modal-target="#callback-modal">
+                  Request a Callback
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="container footer-bottom-inner">
+            <p class="copyright-text">
+              &copy; 2026 WebFoundry. All rights reserved.
+            </p>
+            <div class="footer-security-note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>Encrypted &amp; Secure Data Pipeline</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Modal Callback -->
+      <div id="callback-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="callback-modal-title" aria-hidden="true">
+        <div class="modal-backdrop" data-modal-close></div>
+
+        <div class="modal-window">
+          <button type="button" class="modal-close-btn" data-modal-close aria-label="Close callback request modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+
+          <div class="modal-header">
+            <div class="modal-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>Direct Consultation</span>
+            </div>
+            <h3 id="callback-modal-title" class="modal-title">
+              Request a Priority Call Back
+            </h3>
+            <p class="modal-description">
+              Provide your contact details and preferred time window. A senior engineer will connect with you directly.
+            </p>
+          </div>
+
+          <form id="foundry-callback-form" class="foundry-lead-form modal-form" method="post" novalidate data-form-type="callback">
+            
+            <input type="hidden" name="foundry_callback_nonce" value="demo_callback_nonce">
+
+            <!-- Honeypot -->
+            <div class="form-hp-wrap" aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;">
+              <label for="foundry_hp_callback_url">Leave blank</label>
+              <input type="text" id="foundry_hp_callback_url" name="foundry_hp_url" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-group" id="group-callback-name">
+              <label for="callback-name" class="form-label">
+                Full Name <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="text" id="callback-name" name="lead_name" class="form-control" placeholder="e.g. Thomas Sterling" required autocomplete="name">
+                <span class="field-feedback-icon" aria-hidden="true"></span>
+              </div>
+              <span class="field-error-msg" id="error-callback-name"></span>
+            </div>
+
+            <div class="form-group" id="group-callback-phone">
+              <label for="callback-phone" class="form-label">
+                Direct Phone Number <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="tel" id="callback-phone" name="lead_phone" class="form-control" placeholder="e.g. +1 (555) 019-2834" required autocomplete="tel">
+                <span class="field-feedback-icon" aria-hidden="true"></span>
+              </div>
+              <span class="field-error-msg" id="error-callback-phone"></span>
+            </div>
+
+            <div class="form-group" id="group-callback-time">
+              <label for="callback-time" class="form-label">
+                Preferred Time Window <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <select id="callback-time" name="lead_preferred_time" class="form-control" required>
+                  <option value="">Choose a time slot</option>
+                  <option value="Morning (9:00 AM - 12:00 PM EST)">Morning (9:00 AM - 12:00 PM EST)</option>
+                  <option value="Afternoon (12:00 PM - 4:00 PM EST)">Afternoon (12:00 PM - 4:00 PM EST)</option>
+                  <option value="Late Afternoon (4:00 PM - 6:30 PM EST)">Late Afternoon (4:00 PM - 6:30 PM EST)</option>
+                  <option value="ASAP / First Available Slot">ASAP / First Available Engineer</option>
+                </select>
+                <span class="field-feedback-icon" aria-hidden="true"></span>
+              </div>
+              <span class="field-error-msg" id="error-callback-time"></span>
+            </div>
+
+            <div class="form-group" id="group-callback-note">
+              <label for="callback-note" class="form-label">
+                Primary Discussion Topic (Optional)
+              </label>
+              <div class="input-wrapper">
+                <input type="text" id="callback-note" name="lead_note" class="form-control" placeholder="e.g. New Web Platform, Speed Audit, Security Architecture">
+              </div>
+            </div>
+
+            <div class="form-status-box" id="callback-form-status" role="alert" aria-live="assertive" style="display: none;"></div>
+
+            <div class="modal-form-actions">
+              <button type="submit" class="btn btn-secondary btn-block btn-submit" id="callback-submit-btn">
+                <span class="btn-text">Schedule My Callback</span>
+                <span class="btn-spinner" aria-hidden="true">
+                  <svg class="spinner-svg" viewBox="0 0 50 50">
+                    <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <p class="modal-footer-note">
+              We respect your schedule. Expect a prompt, highly focused discussion.
+            </p>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- Toast Container -->
+      <div id="foundry-toast" class="foundry-toast" role="alert" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- Back to Top -->
+      <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="19" x2="12" y2="5"></line>
+          <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+      </button>
+
+    </div><!-- /#frontend-view -->
+
+    <!-- ====================================================================
+         SIMULATED WORDPRESS ADMIN LEAD DASHBOARD VIEW
+         ==================================================================== -->
+    <div id="admin-simulation-view">
+      <div class="container">
+        <div class="foundry-admin-wrap">
+          <div class="foundry-admin-header">
+            <div class="header-titles">
+              <h1 class="wp-heading-inline">Foundry Lead Pipeline (Live Admin Simulator)</h1>
+              <span class="pipeline-tagline">High-Performance Customer Acquisition Engine &mdash; Triage incoming inquiries in real-time</span>
+            </div>
+            <div class="header-actions">
+              <button type="button" id="sim-export-csv-btn" class="btn btn-primary btn-sm">
+                ⬇️ Export to CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Metrics Row -->
+          <div class="foundry-metrics-row">
+            <div class="foundry-metric-card">
+              <span class="metric-num" id="metric-total">2</span>
+              <span class="metric-title">Total Inquiries</span>
+            </div>
+            <div class="foundry-metric-card metric-card-alert">
+              <span class="metric-num" id="metric-new">1</span>
+              <span class="metric-title">Action Needed (New)</span>
+            </div>
+            <div class="foundry-metric-card">
+              <span class="metric-num" id="metric-callback">1</span>
+              <span class="metric-title">Callbacks Requested</span>
+            </div>
+            <div class="foundry-metric-card">
+              <span class="metric-num" id="metric-contact">1</span>
+              <span class="metric-title">Contact Form Inquiries</span>
+            </div>
+          </div>
+
+          <!-- Leads Table -->
+          <div style="background: #ffffff; border-radius: 8px; border: 1px solid #e2e8f0; overflow: hidden; padding: 16px;">
+            <table class="wp-list-table widefat fixed striped foundry-leads-table" style="width: 100%; border-collapse: collapse;">
+              <thead>
+                <tr>
+                  <th style="width: 60px;">ID</th>
+                  <th style="width: 110px;">Type</th>
+                  <th>Prospect Name</th>
+                  <th>Contact Info</th>
+                  <th>Inquiry Details / Time</th>
+                  <th style="width: 150px;">Pipeline Stage</th>
+                  <th style="width: 130px;">Date</th>
+                  <th style="width: 80px; text-align: center;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-leads-tbody">
+                <!-- Dynamically populated by preview.js from localStorage -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Admin Modal -->
+          <div id="foundry-admin-lead-modal" class="foundry-admin-modal" style="display: none;">
+            <div class="modal-card">
+              <div class="modal-card-head">
+                <h3 id="modal-lead-title">Lead Details</h3>
+                <button type="button" class="close-admin-modal">&times;</button>
+              </div>
+              <div class="modal-card-body" id="modal-lead-content"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /#admin-simulation-view -->
+
+  </div><!-- /.preview-viewport-wrapper -->
+
+  <!-- Script Modules -->
+  <script src="../foundry-theme/assets/js/main.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>

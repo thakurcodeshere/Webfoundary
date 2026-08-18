@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "name": "webfoundary",
+  "cleanUrls": true,
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/preview/index.html"
+    },
+    {
+      "src": "/preview/(.*)",
+      "dest": "/preview/$1"
+    },
+    {
+      "src": "/foundry-theme/(.*)",
+      "dest": "/foundry-theme/$1"
+    },
+    {
+      "src": "/docs/(.*)",
+      "dest": "/docs/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/preview/index.html"
+    }
+  ]
+}
