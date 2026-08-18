@@ -146,7 +146,7 @@
               json: () => Promise.resolve({ success: true, data: { message: 'Status updated.' } })
             });
           }
-        }, 500); // 500ms realistic network simulation
+        }, 500);
       });
     }
 
@@ -192,129 +192,161 @@
   });
 
   /**
+   * Inline Toggle Button
+   */
+  const toggleInlineBtn = document.getElementById('toggle-inline-pipeline-btn');
+  const inlineContent = document.getElementById('inline-pipeline-content');
+  const toggleText = document.getElementById('toggle-pipeline-text');
+
+  if (toggleInlineBtn && inlineContent && toggleText) {
+    toggleInlineBtn.addEventListener('click', function() {
+      if (inlineContent.style.display === 'none') {
+        inlineContent.style.display = 'block';
+        toggleText.textContent = 'Hide Live Pipeline View';
+      } else {
+        inlineContent.style.display = 'none';
+        toggleText.textContent = 'Show Live Pipeline View';
+      }
+    });
+  }
+
+  /**
    * Render Admin Leads Table in Simulation Mode
    */
   function renderAdminTable() {
-    const tbody = document.getElementById('admin-leads-tbody');
-    if (!tbody) return;
+    const tbodies = [
+      document.getElementById('admin-leads-tbody'),
+      document.getElementById('admin-leads-tbody-tab')
+    ].filter(Boolean);
 
     const leads = getStoredLeads();
     
     // Update metric cards
-    document.getElementById('metric-total').textContent = leads.length;
-    document.getElementById('metric-new').textContent = leads.filter(l => l.status === 'new').length;
-    document.getElementById('metric-callback').textContent = leads.filter(l => l.lead_type === 'callback').length;
-    document.getElementById('metric-contact').textContent = leads.filter(l => l.lead_type === 'contact').length;
+    const metricTotal = document.getElementById('metric-total');
+    const metricNew = document.getElementById('metric-new');
+    const metricCallback = document.getElementById('metric-callback');
+    const metricContact = document.getElementById('metric-contact');
 
-    if (leads.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 30px;">No leads recorded yet. Submit the form on the frontend to see leads appear here.</td></tr>';
-      return;
-    }
+    if (metricTotal) metricTotal.textContent = leads.length;
+    if (metricNew) metricNew.textContent = leads.filter(l => l.status === 'new').length;
+    if (metricCallback) metricCallback.textContent = leads.filter(l => l.lead_type === 'callback').length;
+    if (metricContact) metricContact.textContent = leads.filter(l => l.lead_type === 'contact').length;
 
-    const validStatuses = ['new', 'contacted', 'qualified', 'scheduled', 'completed', 'converted', 'archived'];
+    tbodies.forEach(function(tbody) {
+      if (leads.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 30px;">No leads recorded yet. Submit the form on the frontend to see leads appear here.</td></tr>';
+        return;
+      }
 
-    let html = '';
-    leads.forEach(function(lead) {
-      const typeBadge = lead.lead_type === 'callback'
-        ? '<span class="foundry-badge badge-callback">Callback</span>'
-        : '<span class="foundry-badge badge-contact">Inquiry</span>';
+      const validStatuses = ['new', 'contacted', 'qualified', 'scheduled', 'completed', 'converted', 'archived'];
 
-      let optionsHtml = '';
-      validStatuses.forEach(function(st) {
-        const selected = lead.status === st ? 'selected' : '';
-        optionsHtml += `<option value="${st}" ${selected}>${st.charAt(0).toUpperCase() + st.slice(1)}</option>`;
-      });
+      let html = '';
+      leads.forEach(function(lead) {
+        const typeBadge = lead.lead_type === 'callback'
+          ? '<span class="foundry-badge badge-callback">Callback</span>'
+          : '<span class="foundry-badge badge-contact">Inquiry</span>';
 
-      html += `
-        <tr data-lead-id="${lead.id}">
-          <td><strong>#${lead.id}</strong></td>
-          <td>${typeBadge}</td>
-          <td>
-            <strong>${escapeHtml(lead.name)}</strong>
-            ${lead.service_interest ? `<div class="lead-subtext">${escapeHtml(lead.service_interest)}</div>` : ''}
-          </td>
-          <td>
-            ${lead.email ? `<div><a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></div>` : ''}
-            ${lead.phone ? `<div><a href="tel:${escapeHtml(lead.phone)}">${escapeHtml(lead.phone)}</a></div>` : ''}
-          </td>
-          <td>
-            ${lead.preferred_time ? `<div class="preferred-time-tag"><strong>Time:</strong> ${escapeHtml(lead.preferred_time)}</div>` : ''}
-            ${lead.message ? `<div class="lead-message-preview">${escapeHtml(lead.message).substring(0, 45)}...</div>` : ''}
-          </td>
-          <td>
-            <select class="lead-status-select" data-id="${lead.id}">
-              ${optionsHtml}
-            </select>
-          </td>
-          <td>
-            <span>${lead.created_at.substring(0, 10)}</span>
-            <div class="lead-time-sub">${lead.created_at.substring(11, 16)}</div>
-          </td>
-          <td style="text-align:center;">
-            <button type="button" class="button button-small sim-view-lead-btn" data-id="${lead.id}">View</button>
-          </td>
-        </tr>
-      `;
-    });
+        let optionsHtml = '';
+        validStatuses.forEach(function(st) {
+          const selected = lead.status === st ? 'selected' : '';
+          optionsHtml += `<option value="${st}" ${selected}>${st.charAt(0).toUpperCase() + st.slice(1)}</option>`;
+        });
 
-    tbody.innerHTML = html;
-
-    // Attach status change listener
-    tbody.querySelectorAll('.lead-status-select').forEach(function(sel) {
-      sel.addEventListener('change', function() {
-        const id = parseInt(sel.getAttribute('data-id'), 10);
-        const newStatus = sel.value;
-        const currentLeads = getStoredLeads();
-        const target = currentLeads.find(l => l.id === id);
-        if (target) {
-          target.status = newStatus;
-          saveLeads(currentLeads);
-        }
-      });
-    });
-
-    // Attach view modal listener
-    tbody.querySelectorAll('.sim-view-lead-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        const id = parseInt(btn.getAttribute('data-id'), 10);
-        const lead = getStoredLeads().find(l => l.id === id);
-        if (!lead) return;
-
-        const modal = document.getElementById('foundry-admin-lead-modal');
-        const title = document.getElementById('modal-lead-title');
-        const content = document.getElementById('modal-lead-content');
-
-        title.textContent = `Lead #${lead.id} — ${lead.name}`;
-
-        let detailHtml = `
-          <table class="modal-detail-table">
-            <tr><td>Pipeline Type:</td><td><strong>${lead.lead_type === 'callback' ? 'Call Back Request' : 'Direct Inquiry'}</strong></td></tr>
-            <tr><td>Prospect Name:</td><td>${escapeHtml(lead.name)}</td></tr>
-            ${lead.email ? `<tr><td>Email:</td><td><a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></td></tr>` : ''}
-            ${lead.phone ? `<tr><td>Phone:</td><td><a href="tel:${escapeHtml(lead.phone)}">${escapeHtml(lead.phone)}</a></td></tr>` : ''}
-            ${lead.preferred_time ? `<tr><td>Preferred Time:</td><td><strong style="color:#059669;">${escapeHtml(lead.preferred_time)}</strong></td></tr>` : ''}
-            ${lead.service_interest ? `<tr><td>Service Interest:</td><td>${escapeHtml(lead.service_interest)}</td></tr>` : ''}
-            <tr><td>Status:</td><td><span class="foundry-badge">${escapeHtml(lead.status.toUpperCase())}</span></td></tr>
-            <tr><td>IP Address:</td><td><code>${escapeHtml(lead.ip_address)}</code></td></tr>
-            <tr><td>Created At:</td><td>${escapeHtml(lead.created_at)}</td></tr>
-          </table>
+        html += `
+          <tr data-lead-id="${lead.id}">
+            <td><strong>#${lead.id}</strong></td>
+            <td>${typeBadge}</td>
+            <td>
+              <strong>${escapeHtml(lead.name)}</strong>
+              ${lead.service_interest ? `<div class="lead-subtext">${escapeHtml(lead.service_interest)}</div>` : ''}
+            </td>
+            <td>
+              ${lead.email ? `<div><a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></div>` : ''}
+              ${lead.phone ? `<div><a href="tel:${escapeHtml(lead.phone)}">${escapeHtml(lead.phone)}</a></div>` : ''}
+            </td>
+            <td>
+              ${lead.preferred_time ? `<div class="preferred-time-tag"><strong>Time:</strong> ${escapeHtml(lead.preferred_time)}</div>` : ''}
+              ${lead.message ? `<div class="lead-message-preview">${escapeHtml(lead.message).substring(0, 45)}...</div>` : ''}
+            </td>
+            <td>
+              <select class="lead-status-select" data-id="${lead.id}">
+                ${optionsHtml}
+              </select>
+            </td>
+            <td>
+              <span>${lead.created_at.substring(0, 10)}</span>
+              <div class="lead-time-sub">${lead.created_at.substring(11, 16)}</div>
+            </td>
+            <td style="text-align:center;">
+              <button type="button" class="button button-small sim-view-lead-btn" data-id="${lead.id}">View</button>
+            </td>
+          </tr>
         `;
+      });
 
-        if (lead.message) {
-          detailHtml += `<h4 style="margin: 16px 0 6px 0; font-size: 13px; color: #0f172a;">Message / Topic Note:</h4>`;
-          detailHtml += `<div class="modal-message-box">${escapeHtml(lead.message).replace(/\n/g, '<br>')}</div>`;
-        }
+      tbody.innerHTML = html;
 
-        content.innerHTML = detailHtml;
-        modal.style.display = 'flex';
+      // Attach status change listener
+      tbody.querySelectorAll('.lead-status-select').forEach(function(sel) {
+        sel.addEventListener('change', function() {
+          const id = parseInt(sel.getAttribute('data-id'), 10);
+          const newStatus = sel.value;
+          const currentLeads = getStoredLeads();
+          const target = currentLeads.find(l => l.id === id);
+          if (target) {
+            target.status = newStatus;
+            saveLeads(currentLeads);
+          }
+        });
+      });
+
+      // Attach view modal listener
+      tbody.querySelectorAll('.sim-view-lead-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const id = parseInt(btn.getAttribute('data-id'), 10);
+          const lead = getStoredLeads().find(l => l.id === id);
+          if (!lead) return;
+
+          const modal = document.getElementById('foundry-admin-lead-modal');
+          const title = document.getElementById('modal-lead-title');
+          const content = document.getElementById('modal-lead-content');
+
+          title.textContent = `Lead #${lead.id} — ${lead.name}`;
+
+          let detailHtml = `
+            <table class="modal-detail-table">
+              <tr><td>Pipeline Type:</td><td><strong>${lead.lead_type === 'callback' ? 'Call Back Request' : 'Direct Inquiry'}</strong></td></tr>
+              <tr><td>Prospect Name:</td><td>${escapeHtml(lead.name)}</td></tr>
+              ${lead.email ? `<tr><td>Email:</td><td><a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></td></tr>` : ''}
+              ${lead.phone ? `<tr><td>Phone:</td><td><a href="tel:${escapeHtml(lead.phone)}">${escapeHtml(lead.phone)}</a></td></tr>` : ''}
+              ${lead.preferred_time ? `<tr><td>Preferred Time:</td><td><strong style="color:#059669;">${escapeHtml(lead.preferred_time)}</strong></td></tr>` : ''}
+              ${lead.service_interest ? `<tr><td>Service Interest:</td><td>${escapeHtml(lead.service_interest)}</td></tr>` : ''}
+              <tr><td>Status:</td><td><span class="foundry-badge">${escapeHtml(lead.status.toUpperCase())}</span></td></tr>
+              <tr><td>IP Address:</td><td><code>${escapeHtml(lead.ip_address)}</code></td></tr>
+              <tr><td>Created At:</td><td>${escapeHtml(lead.created_at)}</td></tr>
+            </table>
+          `;
+
+          if (lead.message) {
+            detailHtml += `<h4 style="margin: 16px 0 6px 0; font-size: 13px; color: #0f172a;">Message / Topic Note:</h4>`;
+            detailHtml += `<div class="modal-message-box">${escapeHtml(lead.message).replace(/\n/g, '<br>')}</div>`;
+          }
+
+          content.innerHTML = detailHtml;
+          modal.style.display = 'flex';
+        });
       });
     });
   }
 
   // Admin Export CSV in preview
-  const exportBtn = document.getElementById('sim-export-csv-btn');
-  if (exportBtn) {
-    exportBtn.addEventListener('click', function(e) {
+  const exportBtns = [
+    document.getElementById('sim-export-csv-btn'),
+    document.getElementById('sim-export-csv-btn-tab')
+  ].filter(Boolean);
+
+  exportBtns.forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
       e.preventDefault();
       const leads = getStoredLeads();
       let csvContent = "data:text/csv;charset=utf-8,ID,Type,Name,Email,Phone,Preferred Time,Service,Message,Status,Date\n";
@@ -329,7 +361,7 @@
       link.click();
       document.body.removeChild(link);
     });
-  }
+  });
 
   // Close admin modal
   document.addEventListener('click', function(e) {
