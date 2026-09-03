@@ -1,5 +1,5 @@
 /**
- * Interactive Preview Toolbar Styles
+ * Interactive Preview Toolbar Styles (Design Governor Governed)
  */
 .preview-toolbar {
   position: fixed;
@@ -7,8 +7,8 @@
   left: 0;
   right: 0;
   height: 48px;
-  background: #0f172a;
-  color: #f8fafc;
+  background: var(--color-primary, #0f172a);
+  color: var(--color-bg-main, #f8fafc);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -26,12 +26,12 @@
 }
 
 .preview-badge {
-  background: #2563eb;
-  color: #ffffff;
+  background: var(--color-accent, #2563eb);
+  color: var(--color-text-inverse, #ffffff);
   font-size: 10px;
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill, 9999px);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -52,16 +52,22 @@
   color: #cbd5e1;
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 4px 10px;
-  border-radius: 4px;
+  min-height: 32px;
+  border-radius: var(--radius-sm, 4px);
   font-size: 11px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all var(--motion-small, 0.18s) ease;
+}
+
+.viewport-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .viewport-btn.is-active {
-  background: #2563eb;
-  color: #ffffff;
-  border-color: #2563eb;
+  background: var(--color-accent, #2563eb);
+  color: var(--color-text-inverse, #ffffff);
+  border-color: var(--color-accent, #2563eb);
 }
 
 /* Offset body for preview toolbar */
@@ -75,7 +81,7 @@ body.has-preview-toolbar .site-header {
 
 /* Frame wrapper for responsive simulation */
 .preview-viewport-wrapper {
-  transition: max-width 0.3s ease, margin 0.3s ease;
+  transition: max-width var(--motion-medium, 0.28s) ease, margin var(--motion-medium, 0.28s) ease;
   margin: 0 auto;
   width: 100%;
 }

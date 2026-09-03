@@ -147,6 +147,8 @@ $hours   = get_theme_mod( 'foundry_hours', 'Monday - Friday: 9:00 AM - 6:00 PM E
 										required 
 										autocomplete="name"
 										aria-required="true"
+										aria-invalid="false"
+										aria-describedby="error-contact-name"
 									>
 									<span class="field-feedback-icon" aria-hidden="true"></span>
 								</div>
@@ -168,6 +170,8 @@ $hours   = get_theme_mod( 'foundry_hours', 'Monday - Friday: 9:00 AM - 6:00 PM E
 										required 
 										autocomplete="email"
 										aria-required="true"
+										aria-invalid="false"
+										aria-describedby="error-contact-email"
 									>
 									<span class="field-feedback-icon" aria-hidden="true"></span>
 								</div>
@@ -203,10 +207,12 @@ $hours   = get_theme_mod( 'foundry_hours', 'Monday - Friday: 9:00 AM - 6:00 PM E
 									name="lead_message" 
 									class="form-control" 
 									rows="4" 
-									placeholder="<?php esc_attr_e( 'Briefly describe your objectives, timeline, or current technical challenges...', 'foundry-onepage' ); ?>"
+									placeholder="<?php esc_attr_e( 'Briefly describe your objectives, timeline, or current technical challenges...', 'foundry-onepage' ); ?>" 
 									required 
 									minlength="10"
 									aria-required="true"
+									aria-invalid="false"
+									aria-describedby="error-contact-message"
 								></textarea>
 								<span class="field-feedback-icon" aria-hidden="true"></span>
 							</div>

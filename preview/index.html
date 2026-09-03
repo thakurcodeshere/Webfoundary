@@ -671,7 +671,7 @@
                           Full Name <span class="required-star" aria-hidden="true">*</span>
                         </label>
                         <div class="input-wrapper">
-                          <input type="text" id="contact-name" name="lead_name" class="form-control" placeholder="e.g. Eleanor Vance" required autocomplete="name">
+                          <input type="text" id="contact-name" name="lead_name" class="form-control" placeholder="e.g. Eleanor Vance" required autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="error-contact-name">
                           <span class="field-feedback-icon" aria-hidden="true"></span>
                         </div>
                         <span class="field-error-msg" id="error-contact-name"></span>
@@ -682,7 +682,7 @@
                           Email Address <span class="required-star" aria-hidden="true">*</span>
                         </label>
                         <div class="input-wrapper">
-                          <input type="email" id="contact-email" name="lead_email" class="form-control" placeholder="e.g. eleanor@company.com" required autocomplete="email">
+                          <input type="email" id="contact-email" name="lead_email" class="form-control" placeholder="e.g. eleanor@company.com" required autocomplete="email" aria-required="true" aria-invalid="false" aria-describedby="error-contact-email">
                           <span class="field-feedback-icon" aria-hidden="true"></span>
                         </div>
                         <span class="field-error-msg" id="error-contact-email"></span>
@@ -708,7 +708,7 @@
                         Project Details &amp; Goals <span class="required-star" aria-hidden="true">*</span>
                       </label>
                       <div class="input-wrapper">
-                        <textarea id="contact-message" name="lead_message" class="form-control" rows="4" placeholder="Briefly describe your objectives, timeline, or current technical challenges..." required minlength="10"></textarea>
+                        <textarea id="contact-message" name="lead_message" class="form-control" rows="4" placeholder="Briefly describe your objectives, timeline, or current technical challenges..." required minlength="10" aria-required="true" aria-invalid="false" aria-describedby="error-contact-message"></textarea>
                         <span class="field-feedback-icon" aria-hidden="true"></span>
                       </div>
                       <span class="field-error-msg" id="error-contact-message"></span>
@@ -869,7 +869,7 @@
                 Full Name <span class="required-star" aria-hidden="true">*</span>
               </label>
               <div class="input-wrapper">
-                <input type="text" id="callback-name" name="lead_name" class="form-control" placeholder="e.g. Thomas Sterling" required autocomplete="name">
+                <input type="text" id="callback-name" name="lead_name" class="form-control" placeholder="e.g. Thomas Sterling" required autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="error-callback-name">
                 <span class="field-feedback-icon" aria-hidden="true"></span>
               </div>
               <span class="field-error-msg" id="error-callback-name"></span>
@@ -880,7 +880,7 @@
                 Direct Phone Number <span class="required-star" aria-hidden="true">*</span>
               </label>
               <div class="input-wrapper">
-                <input type="tel" id="callback-phone" name="lead_phone" class="form-control" placeholder="e.g. +1 (555) 019-2834" required autocomplete="tel">
+                <input type="tel" id="callback-phone" name="lead_phone" class="form-control" placeholder="e.g. +1 (555) 019-2834" required autocomplete="tel" aria-required="true" aria-invalid="false" aria-describedby="error-callback-phone">
                 <span class="field-feedback-icon" aria-hidden="true"></span>
               </div>
               <span class="field-error-msg" id="error-callback-phone"></span>
@@ -891,7 +891,7 @@
                 Preferred Time Window <span class="required-star" aria-hidden="true">*</span>
               </label>
               <div class="input-wrapper">
-                <select id="callback-time" name="lead_preferred_time" class="form-control" required>
+                <select id="callback-time" name="lead_preferred_time" class="form-control" required aria-required="true" aria-invalid="false" aria-describedby="error-callback-time">
                   <option value="">Choose a time slot</option>
                   <option value="Morning (9:00 AM - 12:00 PM EST)">Morning (9:00 AM - 12:00 PM EST)</option>
                   <option value="Afternoon (12:00 PM - 4:00 PM EST)">Afternoon (12:00 PM - 4:00 PM EST)</option>

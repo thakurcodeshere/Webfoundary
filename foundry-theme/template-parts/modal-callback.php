@@ -66,6 +66,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 						required 
 						autocomplete="name"
 						aria-required="true"
+						aria-invalid="false"
+						aria-describedby="error-callback-name"
 					>
 					<span class="field-feedback-icon" aria-hidden="true"></span>
 				</div>
@@ -87,6 +89,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 						required 
 						autocomplete="tel"
 						aria-required="true"
+						aria-invalid="false"
+						aria-describedby="error-callback-phone"
 					>
 					<span class="field-feedback-icon" aria-hidden="true"></span>
 				</div>
@@ -99,7 +103,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php esc_html_e( 'Preferred Time Window', 'foundry-onepage' ); ?> <span class="required-star" aria-hidden="true">*</span>
 				</label>
 				<div class="input-wrapper">
-					<select id="callback-time" name="lead_preferred_time" class="form-control" required aria-required="true">
+					<select id="callback-time" name="lead_preferred_time" class="form-control" required aria-required="true" aria-invalid="false" aria-describedby="error-callback-time">
 						<option value=""><?php esc_html_e( 'Choose a time slot', 'foundry-onepage' ); ?></option>
 						<option value="Morning (9:00 AM - 12:00 PM EST)"><?php esc_html_e( 'Morning (9:00 AM - 12:00 PM EST)', 'foundry-onepage' ); ?></option>
 						<option value="Afternoon (12:00 PM - 4:00 PM EST)"><?php esc_html_e( 'Afternoon (12:00 PM - 4:00 PM EST)', 'foundry-onepage' ); ?></option>

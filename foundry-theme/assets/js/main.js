@@ -279,8 +279,8 @@
     if (toastTimeout) clearTimeout(toastTimeout);
 
     const iconSvg = (type === 'error') 
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>'
-      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-status-error)" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-status-success)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 
     toastEl.innerHTML = iconSvg + '<span>' + message + '</span>';
     toastEl.classList.add('is-visible');
@@ -303,6 +303,7 @@
     // Real-time error clearing on field input
     form.querySelectorAll('.form-control').forEach(function(input) {
       input.addEventListener('input', function() {
+        input.setAttribute('aria-invalid', 'false');
         const group = input.closest('.form-group');
         if (group) {
           group.classList.remove('has-error');
@@ -372,20 +373,32 @@
           showToast(successMsg, 'success');
           form.reset();
 
-          // If in modal, close automatically after brief confirmation
-          if (formType === 'callback') {
+          if (window.FoundryAnalytics) {
+            window.FoundryAnalytics.track(formType + '_form_success', {
+              lead_id: result.data ? result.data.lead_id : null
+            });
+          }
+
+          // If inside modal, auto close after 2.5s
+          if (form.classList.contains('modal-form')) {
             setTimeout(function() {
               closeModal();
             }, 2500);
           }
         } else {
-          // Server Validation / Rate Limit Error State
-          const errorMsg = (result.data && result.data.message) ? result.data.message : config.i18n.submitError;
-          
+          // Server Failure Response
+          const errMsg = (result.data && result.data.message) ? result.data.message : config.i18n.submitError;
+
           if (statusBox) {
-            statusBox.textContent = errorMsg;
+            statusBox.textContent = errMsg;
             statusBox.classList.add('status-error');
             statusBox.style.display = 'block';
+          }
+
+          showToast(errMsg, 'error');
+
+          if (window.FoundryAnalytics) {
+            window.FoundryAnalytics.track(formType + '_form_error', { message: errMsg });
           }
 
           if (result.data && result.data.errors) {
@@ -393,21 +406,19 @@
               highlightFieldError(form, fieldKey, result.data.errors[fieldKey]);
             }
           }
-
-          showToast(errorMsg, 'error');
         }
       })
-      .catch(function(err) {
+      .catch(function() {
         if (submitBtn) submitBtn.classList.remove('is-loading');
-        console.error('[Foundry Lead Engine Error]', err);
 
-        const netError = config.i18n.submitError;
+        const netErr = config.i18n.networkError;
         if (statusBox) {
-          statusBox.textContent = netError;
+          statusBox.textContent = netErr;
           statusBox.classList.add('status-error');
           statusBox.style.display = 'block';
         }
-        showToast(netError, 'error');
+
+        showToast(netErr, 'error');
       });
     });
   });
@@ -471,6 +482,7 @@
   function highlightFieldError(form, fieldName, message) {
     const input = form.querySelector('[name="' + fieldName + '"]');
     if (input) {
+      input.setAttribute('aria-invalid', 'true');
       const group = input.closest('.form-group');
       if (group) {
         group.classList.add('has-error');
@@ -485,6 +497,8 @@
       grp.classList.remove('has-error');
       const errEl = grp.querySelector('.field-error-msg');
       if (errEl) errEl.textContent = '';
+      const input = grp.querySelector('.form-control');
+      if (input) input.setAttribute('aria-invalid', 'false');
     });
   }
 

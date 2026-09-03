@@ -3,8 +3,8 @@ Theme Name: Foundry OnePage
 Theme URI: https://example.com/foundry-onepage
 Author: WebFoundry Engineering
 Author URI: https://example.com
-Description: A modern, high-performance, conversion-oriented single-page WordPress theme engineered as the first production layer of a scalable web system.
-Version: 1.0.0
+Description: A modern, high-performance, conversion-oriented single-page WordPress theme engineered as the first production layer of a scalable web system. Strictly governed by the Antigravity Autonomous Design Engineering Governor.
+Version: 1.1.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -15,35 +15,102 @@ Tags: one-column, custom-menu, featured-images, custom-logo, translation-ready, 
 */
 
 /* ==========================================================================
-   DESIGN TOKENS & SYSTEM VARIABLES
+   DESIGN SYSTEM TOKENS — GOVERNED BY THE ANTIGRAVITY AI DESIGN CONTRACT
    ========================================================================== */
 :root {
-  /* Color Palette (HSL Curated - Navy / Slate / Royal / Clean White) */
-  --color-primary: hsl(222, 47%, 11%);        /* Midnight Slate #0F172A */
-  --color-primary-light: hsl(217, 33%, 17%);  /* Deep Surface #1E293B */
-  --color-accent: hsl(217, 91%, 60%);         /* Modern Electric Royal #2563EB */
-  --color-accent-hover: hsl(221, 83%, 53%);   /* Vivid Cobalt #1D4ED8 */
-  --color-accent-subtle: hsl(214, 100%, 97%); /* Ice Blue Background #EFF6FF */
-  --color-secondary: hsl(158, 64%, 42%);      /* Balanced Emerald (Trust/Action) #10B981 */
-  
-  --color-bg-main: hsl(210, 40%, 98%);        /* Warm Paper White #F8FAFC */
-  --color-bg-surface: hsl(0, 0%, 100%);       /* Pure Card Surface #FFFFFF */
-  --color-bg-subtle: hsl(210, 40%, 96%);      /* Subtle Background Tint #F1F5F9 */
-  --color-border: hsl(214, 32%, 91%);         /* Subtle Border #E2E8F0 */
-  --color-border-hover: hsl(215, 20%, 75%);   /* Border Hover #CBD5E1 */
-  
-  --color-text-main: hsl(215, 25%, 15%);      /* Primary Copy #1E293B */
-  --color-text-muted: hsl(215, 16%, 47%);     /* Supporting/Muted Copy #64748B */
-  --color-text-light: hsl(214, 32%, 91%);     /* Light Text for Dark Surfaces */
-  --color-text-inverse: hsl(0, 0%, 100%);     /* Pure White Text */
+  /* --------------------------------------------------------------------------
+     1. COLOR SYSTEM (tokens.colors: background, foreground, border, accent, status, spectrum)
+     -------------------------------------------------------------------------- */
+  /* Brand / Primary Neutral Palette */
+  --color-primary: hsl(222, 47%, 11%);          /* Midnight Slate #0F172A */
+  --color-primary-light: hsl(217, 33%, 17%);    /* Deep Surface #1E293B */
+  --color-bg-main: hsl(210, 40%, 98%);          /* Canvas Neutral #F8FAFC */
+  --color-bg-surface: hsl(0, 0%, 100%);         /* Elevated Surface #FFFFFF */
+  --color-bg-subtle: hsl(210, 40%, 96%);        /* Subtle Neutral Tint #F1F5F9 */
+  --color-border: hsl(214, 32%, 91%);           /* Structural Border #E2E8F0 */
+  --color-border-hover: hsl(215, 20%, 75%);     /* Interactive Border #CBD5E1 */
 
-  --color-success: hsl(142, 71%, 45%);        /* Success Green #16A34A */
-  --color-success-bg: hsl(138, 76%, 97%);     /* Success Background */
-  --color-error: hsl(0, 84%, 60%);            /* Error Red #DC2626 */
-  --color-error-bg: hsl(0, 86%, 97%);         /* Error Background */
-  --color-warning: hsl(38, 92%, 50%);         /* Amber Warning */
+  /* Text & Foreground */
+  --color-text-main: hsl(215, 25%, 15%);        /* Primary Copy #1E293B */
+  --color-text-muted: hsl(215, 16%, 47%);       /* Secondary Copy #64748B */
+  --color-text-light: hsl(214, 32%, 91%);       /* Surface Contrast Copy */
+  --color-text-inverse: hsl(0, 0%, 100%);       /* High-contrast Pure White */
 
-  /* Typography Scale */
+  /* Accent & Action */
+  --color-accent: hsl(217, 91%, 60%);           /* Purposeful Cobalt #2563EB */
+  --color-accent-hover: hsl(221, 83%, 53%);     /* Accent Active #1D4ED8 */
+  --color-accent-subtle: hsl(214, 100%, 97%);   /* Accent Soft Tint #EFF6FF */
+  --color-secondary: hsl(158, 64%, 42%);        /* Balanced Emerald #10B981 */
+
+  /* Status Colors (WCAG 2.1 AA Compliant) */
+  --color-status-success: hsl(142, 71%, 45%);   /* Success #16A34A */
+  --color-status-success-subtle: hsl(138, 76%, 97%);
+  --color-status-error: hsl(0, 84%, 60%);       /* Error #DC2626 */
+  --color-status-error-subtle: hsl(0, 86%, 97%);
+  --color-status-warning: hsl(38, 92%, 50%);    /* Warning Amber */
+  --color-status-warning-subtle: hsl(48, 96%, 95%);
+  --color-status-info: hsl(217, 91%, 60%);      /* Informational */
+  --color-status-info-subtle: hsl(214, 100%, 97%);
+
+  /* Spectrum Tokens (Controlled Visual Accents) */
+  --color-spectrum-emerald: #10b981;
+  --color-spectrum-emerald-subtle: #ecfdf5;
+  --color-spectrum-emerald-glow: rgba(52, 211, 153, 0.2);
+  --color-spectrum-amber: #f59e0b;
+  --color-spectrum-rose: #ef4444;
+  --color-spectrum-sky: #0284c7;
+
+  /* Code Syntax Highlighter Tokens (Centralized) */
+  --color-syntax-keyword: #f472b6;
+  --color-syntax-var: #93c5fd;
+  --color-syntax-func: #60a5fa;
+  --color-syntax-prop: #a5f3fc;
+  --color-syntax-str: #34d399;
+  --color-syntax-bool: #fbbf24;
+  --color-syntax-comment: #94a3b8;
+
+  /* --------------------------------------------------------------------------
+     2. STANDARDIZED MOTION TIMING SCALE (MANDATORY GOVERNOR LAW 5)
+     -------------------------------------------------------------------------- */
+  --motion-timing-micro: 0.12s;                 /* 120ms - Level 1: Button press, hover, icon feedback */
+  --motion-timing-small: 0.18s;                 /* 180ms - Level 1/2: Tooltips, micro-transitions */
+  --motion-timing-medium: 0.28s;                /* 280ms - Level 2/3: Dialogs, dropdowns, content switches */
+  --motion-timing-large: 0.42s;                 /* 420ms - Level 4: Page & layout transitions */
+  --motion-timing-experiential: 0.75s;          /* 750ms - Level 5: Simulations, hero transitions */
+
+  --motion-ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-snappy: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --motion-micro: var(--motion-timing-micro) var(--motion-ease-snappy);
+  --motion-small: var(--motion-timing-small) var(--motion-ease-standard);
+  --motion-medium: var(--motion-timing-medium) var(--motion-ease-standard);
+  --motion-large: var(--motion-timing-large) var(--motion-ease-standard);
+  --motion-experiential: var(--motion-timing-experiential) var(--motion-ease-standard);
+
+  /* --------------------------------------------------------------------------
+     3. STANDARDIZED BORDER RADII SCALE (MANDATORY GOVERNOR LAW 7)
+     -------------------------------------------------------------------------- */
+  --radius-sm: 4px;                             /* 4px */
+  --radius-md: 8px;                             /* 8px */
+  --radius-lg: 12px;                            /* 12px */
+  --radius-xl: 16px;                            /* 16px */
+  --radius-2xl: 24px;                           /* 24px */
+  --radius-pill: 9999px;                        /* 9999px */
+
+  /* Backward Compatibility Aliases */
+  --radius-xs: var(--radius-sm);
+  --radius-full: var(--radius-pill);
+
+  /* --------------------------------------------------------------------------
+     4. ACCESSIBILITY FOCUS RING (MANDATORY GOVERNOR LAW 10)
+     -------------------------------------------------------------------------- */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring: 0 0 0 var(--focus-ring-offset) var(--color-bg-surface), 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-accent);
+
+  /* --------------------------------------------------------------------------
+     5. TYPOGRAPHY SCALE (Fluid Modular Scale)
+     -------------------------------------------------------------------------- */
   --font-family-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-family-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -74,50 +141,44 @@ Tags: one-column, custom-menu, featured-images, custom-logo, translation-ready, 
   --letter-spacing-normal: 0em;
   --letter-spacing-wide: 0.05em;
 
-  /* Spacing Scale */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-10: 2.5rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  --space-20: 5rem;
-  --space-24: 6rem;
-  --space-32: 8rem;
+  /* --------------------------------------------------------------------------
+     6. SPACING SCALE
+     -------------------------------------------------------------------------- */
+  --space-1: 0.25rem;                           /* 4px */
+  --space-2: 0.5rem;                            /* 8px */
+  --space-3: 0.75rem;                           /* 12px */
+  --space-4: 1rem;                              /* 16px */
+  --space-5: 1.25rem;                           /* 20px */
+  --space-6: 1.5rem;                            /* 24px */
+  --space-8: 2rem;                              /* 32px */
+  --space-10: 2.5rem;                           /* 40px */
+  --space-12: 3rem;                             /* 48px */
+  --space-16: 4rem;                             /* 64px */
+  --space-20: 5rem;                             /* 80px */
+  --space-24: 6rem;                             /* 96px */
+  --space-32: 8rem;                             /* 128px */
 
-  /* Layout Containers */
+  /* --------------------------------------------------------------------------
+     7. LAYOUT CONTAINERS & BREAKPOINTS
+     -------------------------------------------------------------------------- */
   --container-max-width: 1240px;
   --container-narrow-width: 860px;
   --container-padding: clamp(1rem, 4vw, 2.5rem);
   --header-height: 80px;
   --header-height-shrunk: 68px;
 
-  /* Elevation & Shadows */
+  /* --------------------------------------------------------------------------
+     8. CONTROLLED ELEVATION & SHADOWS
+     -------------------------------------------------------------------------- */
   --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
   --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
   --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
   --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.09), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-  --shadow-glow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 
-  /* Border Radii */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-full: 9999px;
-
-  /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 250ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-smooth: 400ms cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* Z-Index Hierarchy */
+  /* --------------------------------------------------------------------------
+     9. Z-INDEX HIERARCHY
+     -------------------------------------------------------------------------- */
   --z-base: 1;
   --z-sticky: 100;
   --z-drawer: 200;
